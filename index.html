@@ -1,1 +1,661 @@
-Hello is changed in feature-2  branch
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DriveX Motors | Car Dealership</title>
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        header {
+            background: #111;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: auto;
+            padding: 18px 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e63946;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #e63946;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            min-height: 550px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.65)
+                ),
+                url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7")
+                center/cover;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 750px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 14px 30px;
+
+            background: #e63946;
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #c1121f;
+        }
+
+
+        /* =========================
+           CARS SECTION
+        ========================= */
+
+        .cars-section {
+            margin: auto;
+            padding: 70px 20px;
+        .cars-section h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .section-text {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .car-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* =========================
+           CAR CARD
+        ========================= */
+
+        .car-card {
+            background: white;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.1);
+
+            transition: 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .car-image {
+            height: 210px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #ddd;
+
+            font-size: 85px;
+        }
+
+        .car-info {
+            padding: 25px;
+
+            text-align: left;
+        }
+
+        .car-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .car-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 23px;
+            font-weight: bold;
+
+            margin-bottom: 20px;
+
+            color: #e63946;
+        }
+
+        .car-button {
+            border: none;
+
+            background: #111;
+            color: white;
+
+            padding: 12px 20px;
+
+            border-radius: 5px;
+
+
+            text-align: center;
+        }
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+        .car-button:hover {
+            background: #e63946;
+
+        }
+
+
+        /* =========================
+
+           ABOUT SECTION
+        ========================= */
+
+        .about {
+            background: white;
+
+
+            padding: 70px 20px;
+
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+
+        }
+
+        .about p {
+            max-width: 750px;
+
+            margin: auto;
+
+
+            color: #666;
+
+            font-size: 17px;
+        }
+
+
+        /* =========================
+           CONTACT SECTION
+        ========================= */
+
+        .contact {
+            padding: 70px 20px;
+
+            text-align: center;
+
+            background: #eeeeee;
+        }
+
+        .contact h2 {
+            font-size: 38px;
+
+            margin-bottom: 25px;
+        }
+
+        .contact p {
+            margin: 12px;
+
+            font-size: 17px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #111;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+
+        /* =========================
+           MOBILE RESPONSIVE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+
+            .car-container {
+                grid-template-columns: 1fr;
+            }
+
+
+        }
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                Drive<span>X</span> Motors
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#cars">Cars</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Find Your Dream Car
+            </h1>
+
+            <p>
+                Discover premium cars at affordable prices.
+                Your next journey starts with DriveX Motors.
+            </p>
+
+            <a href="#cars" class="btn">
+                Explore Cars
+            </a>
+
+        </div>
+
+    </section>
+
+    ========================== -->
+
+
+    <!-- =========================
+         CARS
+
+    <section id="cars" class="cars-section">
+
+        <h2>
+            Our Cars
+        </h2>
+
+        <p class="section-text">
+            Choose your perfect car from our collection.
+        </p>
+
+
+        <div class="car-container">
+
+
+
+            <!-- CAR 1 -->
+
+            <div class="car-card">
+
+                <div class="car-image">
+                    🚗
+                </div>
+
+                <div class="car-info">
+
+                    <h3>
+                        BMW 3 Series
+                    </h3>
+
+                    <p>
+                        Luxury sedan with powerful performance,
+                        premium interior and modern technology.
+                    </p>
+
+                    <div class="price">
+                        ₹45,00,000
+                    </div>
+
+                    <button
+                        class="car-button"
+                        onclick="showMessage('BMW 3 Series')">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CAR 2 -->
+
+            <div class="car-card">
+
+                <div class="car-image">
+                    🚙
+                </div>
+
+                <div class="car-info">
+
+                    <h3>
+
+                        Toyota Fortuner
+                    </h3>
+
+                    <p>
+                        Powerful SUV designed for comfortable
+                        city driving and exciting adventures.
+                    </p>
+
+
+                    <div class="price">
+                        ₹42,00,000
+
+                    </div>
+
+                    <button
+                        class="car-button"
+                        onclick="showMessage('Toyota Fortuner')">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CAR 3 -->
+
+            <div class="car-card">
+
+                <div class="car-image">
+                    🏎️
+                </div>
+
+                <div class="car-info">
+
+                    <h3>
+                        Mercedes C-Class
+                    </h3>
+
+                    <p>
+                        Elegant design combined with advanced
+                        luxury, comfort and performance.
+                    </p>
+
+                    <div class="price">
+                        ₹58,00,000
+                    </div>
+
+                    <button
+                        class="car-button"
+                        onclick="showMessage('Mercedes C-Class')">
+
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section id="about" class="about">
+
+        <h2>
+            About DriveX Motors
+        </h2>
+
+        <p>
+            DriveX Motors is a modern car dealership focused
+            on helping customers find reliable, stylish and
+            premium vehicles. We provide a simple and
+            transparent car-buying experience.
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+
+    <section id="contact" class="contact">
+
+        <h2>
+            Contact Us
+        </h2>
+
+        <p>
+
+            📍 Mumbai, Maharashtra
+        </p>
+
+
+        <p>
+            📞 +91 98765 43210
+        </p>
+
+        <p>
+            ✉️ info@drivexmotors.com
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026 DriveX Motors.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        function showMessage(carName) {
+
+            alert(
+                "You selected: " +
+                carName +
+                "\n\nOur sales team will contact you soon!"
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
